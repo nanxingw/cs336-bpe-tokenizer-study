@@ -121,6 +121,7 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
 .venv
 env/
 venv/
@@ -161,3 +162,27 @@ cython_debug/
 
 .ruff_cache/
 *.zip
+
+# 正式语料和体积较大的可重建实验产物。
+/data/*
+!/data/README.md
+/output/**/models/
+/output/**/inputs/
+/output/**/tokens/*.npy
+/output/**/*.partial
+/output/**/*.prof
+
+# 公开仓库只发布正式实验报告与汇总指标，不上传原始样本、模型或临时产物。
+/output/*
+!/output/bpe_experiments/
+/output/bpe_experiments/*
+!/output/bpe_experiments/formal/
+/output/bpe_experiments/formal/*
+!/output/bpe_experiments/formal/answers.txt
+!/output/bpe_experiments/formal/report.html
+!/output/bpe_experiments/formal/config.json
+!/output/bpe_experiments/formal/environment.json
+!/output/bpe_experiments/formal/evaluation/
+/output/bpe_experiments/formal/evaluation/*
+!/output/bpe_experiments/formal/evaluation/metrics.csv
+!/output/bpe_experiments/formal/evaluation/metrics.json

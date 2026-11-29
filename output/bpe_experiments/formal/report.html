@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>BPE 实验报告</title>
+<style>body{font:15px/1.65 'Microsoft YaHei',sans-serif;max-width:1100px;margin:32px auto;padding:0 24px;color:#17212b}
+h1{font-size:26px}h2{margin-top:32px;font-size:21px}h3{font-size:17px}.scope{background:#fff1cc;padding:12px;border-left:4px solid #b77900}
+table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}th,td{border:1px solid #cfd7df;padding:8px;text-align:left;overflow-wrap:anywhere}th{background:#eef3f8}
+@media print{@page{size:A4;margin:15mm}body{margin:0;padding:0;max-width:none;font-size:11px}table{font-size:10px}tr{break-inside:avoid}h2,h3{break-after:avoid}}</style><body><h1>BPE 实验报告：bpe_formal</h1>
+<p class='scope'>正式实验：缺失结果仍标为待完成</p>
+<p>生成时间：2026-11-29T10:56:34.146865+00:00；随机种子：336。</p>
+<h2>输入与实验范围</h2><table><thead><tr><th>数据集</th><th>说明</th><th>训练文件</th><th>验证文件</th></tr></thead><tbody><tr><td>tinystories</td><td>TinyStories 正式语料</td><td>data/TinyStoriesV2-GPT4-train.txt</td><td>data/TinyStoriesV2-GPT4-valid.txt</td></tr><tr><td>openwebtext</td><td>OpenWebText 正式语料</td><td>data/owt_train.txt</td><td>data/owt_valid.txt</td></tr></tbody></table>
+<h2>2.5 训练结果</h2><table><thead><tr><th>数据集</th><th>实际/目标词表</th><th>耗时/秒</th><th>近似峰值/MiB</th><th>最长普通 token</th><th>字节数</th></tr></thead><tbody><tr><td>tinystories</td><td>10000 / 10000</td><td>53.386</td><td>266.9</td><td>&#x27; accomplishment&#x27;</td><td>15</td></tr><tr><td>openwebtext</td><td>32000 / 32000</td><td>665.225</td><td>7599.1</td><td>&#x27;ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ&#x27;</td><td>64</td></tr></tbody></table>
+<h2>2.5 性能分析</h2><table><thead><tr><th>数据集</th><th>预分词/秒</th><th>合并/秒</th><th>cProfile 范围</th></tr></thead><tbody><tr><td>tinystories</td><td>51.594</td><td>1.792</td><td>完整训练语料</td></tr><tr><td>openwebtext</td><td>335.675</td><td>329.550</td><td>待完成</td></tr></tbody></table>
+<p>内存为每 50 ms 采样的进程 RSS 之和；剖析进程的内存数字不用于推断峰值。详见各模型目录的 train.log 和 profile/profile.txt。</p>
+<h2>2.7(a)(b)(c) 抽样与编码评估</h2><table><thead><tr><th>分词器</th><th>语料</th><th>篇数</th><th>UTF-8 字节</th><th>token 数</th><th>bytes/token</th><th>bytes/s</th><th>825 GB 估算/天</th></tr></thead><tbody><tr><td>tinystories</td><td>tinystories</td><td>10</td><td>8733</td><td>2106</td><td>4.1467</td><td>2,132,757</td><td>4.48</td></tr><tr><td>tinystories</td><td>openwebtext</td><td>10</td><td>32949</td><td>9866</td><td>3.3397</td><td>1,621,155</td><td>5.89</td></tr><tr><td>openwebtext</td><td>tinystories</td><td>10</td><td>8733</td><td>2138</td><td>4.0847</td><td>2,004,913</td><td>4.76</td></tr><tr><td>openwebtext</td><td>openwebtext</td><td>10</td><td>32949</td><td>7389</td><td>4.4592</td><td>1,497,852</td><td>6.37</td></tr></tbody></table>
+<p>计时规则：内存中正文的编码耗时中位数；每次空缓存；不含模型加载、解码和磁盘读取。跨语料对比使用同一份已保存样本。</p>
+<h2>2.7(d) 全量 token 数组</h2><table><thead><tr><th>语料</th><th>划分</th><th>token 数</th><th>dtype</th><th>文件字节数</th></tr></thead><tbody></tbody></table>
+<h2>书面回答草稿</h2>
+<h3>2.5 tinystories 训练</h3><p>训练耗时 53.386 秒，采样峰值 RSS 约 266.9 MiB，最长普通 token 为 &#x27; accomplishment&#x27;（15 字节）。其语义与语料的关系需要结合词表和正文进一步解释。</p>
+<h3>2.5 tinystories 性能分析</h3><p>普通运行中主要开销为预分词阶段（包含读取与进程启动）；cProfile 的覆盖范围为：完整训练语料。剖析运行有额外开销，不作为正常训练耗时。</p>
+<h3>2.5 openwebtext 训练</h3><p>训练耗时 665.225 秒，采样峰值 RSS 约 7599.1 MiB，最长普通 token 为 &#x27;ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ&#x27;（64 字节）。其语义与语料的关系需要结合词表和正文进一步解释。</p>
+<h3>2.5 openwebtext 性能分析</h3><p>普通运行中主要开销为预分词阶段（包含读取与进程启动）；cProfile 的覆盖范围为：待完成。剖析运行有额外开销，不作为正常训练耗时。</p>
+<h3>2.7(a) 压缩率</h3><p>在各自的 10 篇和 10 篇验证文档上，TinyStories 和 OpenWebText 分词器的压缩率分别为 4.1467 和 4.4592 bytes/token。分子是 UTF-8 正文字节数，不包含文档分隔符。</p>
+<h3>2.7(b) 跨语料编码</h3><p>在完全相同的 OpenWebText 样本文档上，TinyStories 分词器得到 3.3397 bytes/token，而 OpenWebText 分词器为 4.4592。前者的 token 数相对变化为 +33.52%，可结合 token 预览观察切分差异。</p>
+<h3>2.7(c) 吞吐量与 Pile 估算</h3><p>两套分词器在各自样本上的吞吐量分别为 2,132,757 和 1,497,852 bytes/s，按此估算 825 GB 需 4.48 和 6.37 天。这里按十进制 GB 计算，属于不含磁盘读取和模型加载的小样本外推，并非实际处理 Pile 的测量。</p>
+<h3>2.5 两套分词器对比</h3><p>同一组 OpenWebText 样本使用两套分词器时，token 数分别为 9866 和 7389；词表大小和训练语料都可能影响这一差异。最长词项、训练耗时以及具体切分应与上述结果一起考察。</p>
+<h3>2.7(d) 语料编码与数据类型</h3><p>当前已完成 0/4 份语料的整数数组导出。uint16 可以表示 0～65535，而 10K 与 32K 词表的连续 token ID 均在此范围内；每个 ID 占 2 字节，导出前还会检查实际最大 ID，避免溢出。</p>
+<p>这是依据已记录指标生成的 BPE 部分草稿。请检查语义解释并与其他章节合并，再通过浏览器打印为 writeup.pdf。</p></body></html>

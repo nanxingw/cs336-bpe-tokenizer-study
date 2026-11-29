@@ -1,0 +1,25 @@
+{
+  "name": "bpe_smoke",
+  "mode": "smoke",
+  "output_dir": "output/bpe_experiments/smoke",
+  "workers": 1,
+  "preserve_newlines": true,
+  "seed": 336,
+  "sample_documents": 10,
+  "benchmark_repeats": 3,
+  "profile_documents": 20,
+  "datasets": {
+    "tinystories": {
+      "vocab_size": 512,
+      "description": "流程验证：取自课程 TinyStories 样本的少量文档",
+      "train": "output/bpe_experiments/smoke/inputs/tinystories_train.txt",
+      "valid": "output/bpe_experiments/smoke/inputs/tinystories_valid.txt"
+    },
+    "openwebtext": {
+      "vocab_size": 640,
+      "description": "流程验证占位语料：取自 corpus.en，不是真实 OpenWebText",
+      "train": "output/bpe_experiments/smoke/inputs/openwebtext_train.txt",
+      "valid": "output/bpe_experiments/smoke/inputs/openwebtext_valid.txt"
+    }
+  }
+}

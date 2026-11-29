@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-11-29T09:48:07.788432+00:00",
+  "python": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "packages": {
+    "numpy": "2.4.4",
+    "regex": "2026.3.32",
+    "psutil": "7.2.2"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "bpe_formal",
+  "mode": "formal",
+  "output_dir": "output/bpe_experiments/formal",
+  "workers": 4,
+  "preserve_newlines": true,
+  "seed": 336,
+  "sample_documents": 10,
+  "benchmark_repeats": 3,
+  "profile_documents": 1000,
+  "datasets": {
+    "tinystories": {
+      "vocab_size": 10000,
+      "description": "TinyStories 正式语料",
+      "train": "data/TinyStoriesV2-GPT4-train.txt",
+      "valid": "data/TinyStoriesV2-GPT4-valid.txt",
+      "train_url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-train.txt",
+      "valid_url": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-valid.txt"
+    },
+    "openwebtext": {
+      "vocab_size": 32000,
+      "description": "OpenWebText 正式语料",
+      "train": "data/owt_train.txt",
+      "valid": "data/owt_valid.txt",
+      "train_url": "https://huggingface.co/datasets/stanford-cs336/owt-sample/resolve/main/owt_train.txt.gz",
+      "valid_url": "https://huggingface.co/datasets/stanford-cs336/owt-sample/resolve/main/owt_valid.txt.gz"
+    }
+  }
+}

@@ -2,12 +2,17 @@ from __future__ import annotations
 
 import json
 import os
-import resource
 import sys
 
 import psutil
 import pytest
 import tiktoken
+
+try:
+    import resource
+except ImportError:
+    # Windows 不提供 resource；下方两个内存测试已有仅 Linux 执行的条件。
+    resource = None
 
 from .adapters import get_tokenizer
 from .common import FIXTURES_PATH, gpt2_bytes_to_unicode
@@ -19,6 +24,8 @@ MERGES_PATH = FIXTURES_PATH / "gpt2_merges.txt"
 def memory_limit(max_mem):
     def decorator(f):
         def wrapper(*args, **kwargs):
+            if resource is None:
+                raise RuntimeError("当前平台不支持 resource 内存限制")
             process = psutil.Process(os.getpid())
             prev_limits = resource.getrlimit(resource.RLIMIT_AS)
             resource.setrlimit(resource.RLIMIT_AS, (process.memory_info().rss + max_mem, -1))

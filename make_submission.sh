@@ -25,6 +25,8 @@ zip -r "$output_file" . \
     -x '*.err' \
     -x '.git*' \
     -x '.venv/*' \
+    -x 'data/*' \
+    -x 'output/*' \
     -x '.*' \
     -x 'tests/fixtures' \
     -x 'tests/_snapshots' \
@@ -32,5 +34,8 @@ zip -r "$output_file" . \
     -x '*.pth' \
     -x '*.npy' \
     -x '*.npz'
+
+# 实验配置属于代码；上面的 JSON 排除规则仅用于过滤生成数据。
+zip "$output_file" experiments/configs/formal.json experiments/configs/smoke.json
 
 echo "All files have been compressed into $output_file"

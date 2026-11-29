@@ -544,22 +544,14 @@ def get_tokenizer(
     merges: list[tuple[bytes, bytes]],
     special_tokens: list[str] | None = None,
 ) -> Any:
-    """Given a vocabulary, a list of merges, and a list of special tokens,
-    return a BPE tokenizer that uses the provided vocab, merges, and special tokens.
+    """课程测试适配入口：使用词表、有序合并规则和可选特殊 token 构造分词器。
 
-    Args:
-        vocab (dict[int, bytes]): The tokenizer vocabulary, a mapping from int (token ID in the vocabulary)
-            to bytes (token bytes)
-        merges (list[tuple[bytes, bytes]]): BPE merges. Each list item is a tuple of bytes (<token1>, <token2>),
-            representing that <token1> was merged with <token2>.
-            Merges are ordered by order of creation.
-        special_tokens (list[str] | None): A list of string special tokens for the tokenizer. These strings will never
-            be split into multiple tokens, and will always be kept as a single token.
-
-    Returns:
-        A BPE tokenizer that uses the provided vocab, merges, and special tokens.
+    vocab 是整数 ID 到字节串的映射，merges 按训练时的产生顺序排列。
+    special_tokens 中的字符串在编码时始终完整保留。
     """
-    raise NotImplementedError
+    from cs336_basics.tokenizer import Tokenizer
+
+    return Tokenizer(vocab, merges, special_tokens)
 
 
 def run_train_bpe(
@@ -568,25 +560,19 @@ def run_train_bpe(
     special_tokens: list[str],
     **kwargs,
 ) -> tuple[dict[int, bytes], list[tuple[bytes, bytes]]]:
-    """Given the path to an input corpus, run train a BPE tokenizer and
-    output its vocabulary and merges.
+    """课程测试适配入口：根据输入语料路径训练 BPE，返回词表和有序合并规则。
 
-    Args:
-        input_path (str | os.PathLike): Path to BPE tokenizer training data.
-        vocab_size (int): Total number of items in the tokenizer's vocabulary (including special tokens).
-        special_tokens (list[str]): A list of string special tokens to be added to the tokenizer vocabulary.
-            These strings will never be split into multiple tokens, and will always be
-            kept as a single token. If these special tokens occur in the `input_path`,
-            they are treated as any other string.
+    参数：
+        input_path：训练语料文件路径。
+        vocab_size：最终词表大小上限，包含初始字节词表和特殊 token。
+        special_tokens：需要加入词表的特殊字符串。
+            训练时将它们视为不可跨越的边界，其自身不参与合并统计。
+        kwargs：传递给训练函数的额外参数，例如 num_workers。
 
-    Returns:
-        tuple[dict[int, bytes], list[tuple[bytes, bytes]]]:
-            vocab:
-                The trained tokenizer vocabulary, a mapping from int (token ID in the vocabulary)
-                to bytes (token bytes)
-            merges:
-                BPE merges. Each list item is a tuple of bytes (<token1>, <token2>),
-                representing that <token1> was merged with <token2>.
-                Merges are ordered by order of creation.
+    返回：
+        vocab：整数 token ID 到 token 字节串的映射。
+        merges：按产生顺序排列的字节串对，每对表示一次合并。
     """
-    raise NotImplementedError
+    from cs336_basics.bpe import train_bpe
+
+    return train_bpe(input_path, vocab_size, special_tokens, **kwargs)
